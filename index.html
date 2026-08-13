@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마미세이프 | 임산부 건강 위험도 분류</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">MATERNAL HEALTH CHECK</p>
+      <h1>마미세이프</h1>
+      <p>건강정보와 증상을 입력하면 주의 수준과 다음 행동을 안내합니다.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card">
+      <div class="section-title">
+        <span>1</span>
+        <div><h2>건강정보 입력</h2><p>최근 측정값을 기준으로 입력해 주세요.</p></div>
+      </div>
+
+      <form id="riskForm">
+        <div class="grid">
+          <label>나이 <input id="age" type="number" min="15" max="60" required placeholder="예: 32"></label>
+          <label>임신 주수 <input id="week" type="number" min="1" max="42" required placeholder="예: 24"></label>
+          <label>키(cm) <input id="height" type="number" min="120" max="210" required placeholder="예: 162"></label>
+          <label>체중(kg) <input id="weight" type="number" min="30" max="200" step="0.1" required placeholder="예: 58.5"></label>
+          <label>수축기 혈압 <input id="systolic" type="number" min="60" max="240" required placeholder="예: 120"></label>
+          <label>이완기 혈압 <input id="diastolic" type="number" min="30" max="150" required placeholder="예: 80"></label>
+          <label>체온(℃) <input id="temperature" type="number" min="34" max="43" step="0.1" required value="36.5"></label>
+          <label>혈당(mg/dL, 선택) <input id="glucose" type="number" min="30" max="600" placeholder="예: 95"></label>
+          <label>하루 수면시간(선택) <input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="예: 7"></label>
+        </div>
+        <div class="grid extra-grid">
+          <label>복용 중인 약(선택) <input id="medication" type="text" maxlength="100" placeholder="예: 철분제"></label>
+          <label>생활습관(선택) <select id="activity"><option value="">선택하지 않음</option><option value="low">활동량 적음</option><option value="normal">보통</option><option value="high">규칙적으로 활동함</option></select></label>
+        </div>
+
+        <fieldset>
+          <legend>과거 병력 및 임신 관련 정보</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="history" value="hypertension"> 고혈압 병력</label>
+            <label><input type="checkbox" name="history" value="diabetes"> 당뇨병 병력</label>
+            <label><input type="checkbox" name="history" value="renal"> 신장·심장질환</label>
+            <label><input type="checkbox" name="history" value="multiple"> 다태임신</label>
+            <label><input type="checkbox" name="history" value="previous"> 이전 임신 합병증</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="urgent-box">
+          <legend>현재 증상</legend>
+          <p class="hint">아래 증상은 긴급 경고 신호로 우선 확인됩니다.</p>
+          <div class="checks">
+            <label><input type="checkbox" name="symptom" value="bleeding"> 질 출혈 또는 양수 유출</label>
+            <label><input type="checkbox" name="symptom" value="breathing"> 호흡곤란 또는 흉통</label>
+            <label><input type="checkbox" name="symptom" value="pain"> 지속되는 심한 복통</label>
+            <label><input type="checkbox" name="symptom" value="headache"> 심한 두통 또는 시야 변화</label>
+            <label><input type="checkbox" name="symptom" value="movement"> 태동 감소 또는 멈춤</label>
+            <label><input type="checkbox" name="symptom" value="swelling"> 얼굴·손의 심한 부종</label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button class="primary" type="submit">건강 위험도 확인</button>
+          <button class="secondary" type="reset">입력 초기화</button>
+          <button id="printReport" class="secondary" type="button" disabled>상담용 리포트 인쇄</button>
+        </div>
+      </form>
+    </section>
+
+    <aside>
+      <section id="result" class="card result empty" aria-live="polite">
+        <div class="section-title"><span>2</span><div><h2>분류 결과</h2><p>정보를 입력하면 결과가 표시됩니다.</p></div></div>
+        <div id="resultBody" class="placeholder">아직 분석된 결과가 없습니다.</div>
+      </section>
+      <section class="notice">
+        <strong>중요 안내</strong>
+        <p>본 프로그램은 교육용 시제품이며 의료진의 진단을 대신하지 않습니다. 심한 증상이나 불안한 변화가 있으면 결과와 관계없이 의료기관에 연락하세요.</p>
+      </section>
+    </aside>
+
+    <section class="card history-card">
+      <div class="section-title">
+        <span>3</span><div><h2>최근 기록</h2><p>이 브라우저에만 저장됩니다.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>측정일시</th><th>임신 주수</th><th>혈압</th><th>체온</th><th>위험도</th><th>관리</th></tr></thead><tbody id="historyBody"></tbody></table>
+      </div>
+      <div class="actions"><button id="downloadCsv" class="secondary" type="button">CSV 내보내기</button><button id="clearHistory" class="text-button" type="button">기록 삭제</button></div>
+    </section>
+    <section class="card chart-card">
+      <div class="section-title"><span>4</span><div><h2>건강 변화 그래프</h2><p>최근 10회 측정값의 변화입니다.</p></div></div>
+      <div class="chart-grid"><div><h3>혈압 변화</h3><canvas id="bloodPressureChart" width="500" height="250"></canvas></div><div><h3>체중 변화</h3><canvas id="weightChart" width="500" height="250"></canvas></div></div>
+    </section>
+  </main>
+  <footer>마미세이프 교육용 프로젝트 · 응급상황에서는 119 또는 의료기관에 즉시 연락하세요.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
